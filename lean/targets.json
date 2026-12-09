@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171806-7610-JakobczykTraceNormDiscordMutualCorrelationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every two-qubit density matrix $\\rho$ satisfies $D_1(\\rho)\\le C_M(\\rho)$.",
+          "title": "Jakóbczyk’s conjecture on two-qubit trace-norm geometric discord and maximal mutual correlation",
+          "value": "The bound controls the least trace-norm disturbance from a projective measurement on the first qubit by the largest absolute covariance of norm-one local operators. It extends the paper’s Bell-diagonal comparison to arbitrary two-qubit states."
+        },
+        "zh": {
+          "statement": "证明任意双量子比特密度矩阵 $\\rho$ 均满足 $D_1(\\rho)\\le C_M(\\rho)$。",
+          "title": "Jakóbczyk 关于双量子比特迹范数几何量子失谐与最大互关联的猜想",
+          "value": "该不等式用算子范数为 1 的局域算子之间的最大协方差模，控制第一量子比特投影测量产生的最小迹范数扰动。它将论文对贝尔对角态的比较推广到任意双量子比特态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lech Jakóbczyk"
+        ],
+        "locator": "arXiv:1607.06585v1, § I, p. 1, final paragraph of the introduction.",
+        "path": "README.md",
+        "prior_credit": "Jakóbczyk establishes the bound for Bell-diagonal states in Eq. (III.53), gives equality for pure states in Eq. (III.14), and studies additional families in § III B–D. The TrureTuring declaration cited below proves the bound for every two-qubit density matrix.",
+        "revision": "b0dba3d71aa47d82f69eb21212e92c0906f91850",
+        "sha256": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd"
+      },
+      "state": "preparing",
+      "target_digest": "a575ab86206ef26491cf60d8a961a1d3a420ee2e9f9dafb2b4c3ec43d86df0a8"
+    }
+  }
 }
