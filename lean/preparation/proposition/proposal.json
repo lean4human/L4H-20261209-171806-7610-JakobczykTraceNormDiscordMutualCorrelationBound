@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\rho$ be any positive semidefinite operator of trace $1$ on $\\mathbb C^2_A\\otimes\\mathbb C^2_B$.",
+      "id": "density-matrix-domain",
+      "lean_fragment": "abbrev JakobczykTwoQubit := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each orthonormal basis $(u_0,u_1)$ of the first qubit $A$, set $P_k=u_ku_k^\\dagger$ for $k=0,1$. The projective measurement with its outcome discarded is\n$$\n\\mathcal P_A(\\rho)=\\sum_{k=0}^1 (P_k\\otimes I_2)\\rho(P_k\\otimes I_2).\n$$",
+      "id": "first-qubit-measurement",
+      "lean_fragment": "noncomputable def jakobczykMeasuredState (U : JakobczykQubit)\n    (ρ : JakobczykTwoQubit) : JakobczykTwoQubit :=\n  let P (k : Fin 2) :=\n    (U * Matrix.single k k 1 * Uᴴ) ⊗ₖ (1 : JakobczykQubit)\n  ∑ k : Fin 2, P k * ρ * P k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The one-sided trace-norm geometric discord is $D_1(\\rho)=\\min_{\\mathcal P_A}\\|\\rho-\\mathcal P_A(\\rho)\\|_1$, where the minimum runs over all such bases and $\\|M\\|_1=\\operatorname{tr}\\sqrt{M^\\dagger M}$.",
+      "id": "trace-norm-discord",
+      "lean_fragment": "noncomputable def jakobczykTraceNorm (M : JakobczykTwoQubit) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Mᴴ * M)).trace\n\n/-- The one-sided trace-norm geometric discord with the measurement on subsystem A. -/\nnoncomputable def jakobczykTraceNormDiscord (ρ : JakobczykTwoQubit) : ℝ :=\n  sInf ((fun U => jakobczykTraceNorm (ρ - jakobczykMeasuredState U ρ)) ''\n    (Matrix.unitaryGroup (Fin 2) ℂ : Set JakobczykQubit))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\omega_\\rho(X)=\\operatorname{tr}(\\rho X)$. The maximal mutual correlation is\n$$\nC_M(\\rho)=\n\\sup_{\\|a\\|_{\\mathrm{op}}=\\|b\\|_{\\mathrm{op}}=1}\n\\bigl|\\omega_\\rho(a\\otimes b)-\\omega_\\rho(a\\otimes I_2)\\omega_\\rho(I_2\\otimes b)\\bigr|.\n$$\nHere $a$ and $b$ range over complex $2\\times 2$ matrices acting on $A$ and $B$, respectively, and $\\|\\cdot\\|_{\\mathrm{op}}$ is the operator norm.",
+      "id": "maximal-mutual-correlation",
+      "lean_fragment": "noncomputable def jakobczykLocalCovariance (ρ : JakobczykTwoQubit)\n    (a b : JakobczykQubit) : ℂ :=\n  Matrix.trace (ρ * (a ⊗ₖ b)) -\n    Matrix.trace (ρ * (a ⊗ₖ (1 : JakobczykQubit))) *\n      Matrix.trace (ρ * ((1 : JakobczykQubit) ⊗ₖ b))\n\n/-- Maximal mutual correlation over the two local operator-norm unit spheres. -/\nnoncomputable def jakobczykMaximalMutualCorrelation (ρ : JakobczykTwoQubit) : ℝ :=\n  sSup {r | ∃ a b : JakobczykQubit, ‖a‖ = 1 ∧ ‖b‖ = 1 ∧\n    r = ‖jakobczykLocalCovariance ρ a b‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every two-qubit density matrix $\\rho$ satisfies $D_1(\\rho)\\le C_M(\\rho)$.",
+      "id": "universal-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ρ : JakobczykTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →\n    jakobczykTraceNormDiscord ρ ≤ jakobczykMaximalMutualCorrelation ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0dba3d71aa47d82f69eb21212e92c0906f91850",
+  "reading": {
+    "en": {
+      "contribution": "The target covers every positive semidefinite trace-one two-qubit matrix and specifies the measurement, trace norm and local normalization used by the comparison.",
+      "credit": "Lech Jakóbczyk posed the conjecture on page 1 of arXiv:1607.06585v1 and proved the Bell-diagonal case in Eq. (III.53). The fixed TrureTuring declaration formally proves the general conjecture.",
+      "motivation": "Maximal mutual correlation measures how much joint expectations depart from products of the local expectations. The conjecture bounds the smallest trace-norm disturbance from measuring the first qubit.",
+      "statement": "Prove that every two-qubit density matrix $\\rho$ satisfies $D_1(\\rho)\\le C_M(\\rho)$.",
+      "title": "Jakóbczyk’s conjecture on two-qubit trace-norm geometric discord and maximal mutual correlation"
+    },
+    "zh": {
+      "contribution": "Lean 目标覆盖任意半正定且迹为一的双量子比特矩阵，明确第一子系统的测量、完整迹范数和局域算子的归一化条件。",
+      "credit": "Lech Jakóbczyk 在 arXiv:1607.06585v1 第 1 页引言末段提出一般猜想，在式（III.53）证明贝尔对角情形。固定的 TrureTuring 声明证明一般情形。",
+      "motivation": "最大互关联通过联合期望与边缘期望乘积之差度量双体关联。猜想用它控制第一量子比特投影测量造成的最小迹范数扰动。",
+      "statement": "证明任意双量子比特密度矩阵 $\\rho$ 均满足 $D_1(\\rho)\\le C_M(\\rho)$。",
+      "title": "Jakóbczyk 关于双量子比特迹范数几何量子失谐与最大互关联的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171806-7610-JakobczykTraceNormDiscordMutualCorrelationBound",
+  "review_scope": {
+    "boundary_cases": "The state can have any rank. Zero discord and zero correlation are allowed, and the weak inequality includes equality.",
+    "correspondence": {
+      "conclusion": "The least trace-norm disturbance on A is at most the maximal mutual correlation obtained from local operators of norm one.",
+      "correspondence": "Unitary columns cover all bases in the manuscript, and continuity on compact U(2) identifies the formal infimum with the minimum. The trace covariance supremum implements Eq. (II.4).",
+      "definitions": "The trace expectation, unread measurement on A, trace norm and connected covariance agree with §§ II A–B and III, especially Eqs. (II.2), (II.4), (III.2) and (III.3).",
+      "hypotheses": "A density matrix is a positive semidefinite operator of trace one on the tensor product of two complex two-dimensional factors.",
+      "reviewer": "site-review-MXksXj9nLAvT2yYtFFHFL-yAfkMv0hXSdfQ144HkbgI",
+      "scope": "The conjecture concerns all two-qubit states. Equation (III.14) handles correlated pure states, § III B–D handles specific families, and Eq. (III.53) handles Bell-diagonal states.",
+      "source_statement": "The last paragraph of § I on page 1 conjectures the comparison for general two-qubit states. Equations (III.2)–(III.3) fix the discord definition."
+    },
+    "dependencies": "Mathlib supplies matrix positivity, continuous functional calculus, operator norm, unitary matrices, Kronecker products and the real extrema.",
+    "domains": "The state acts on C² ⊗ C². Measurement bases belong to the first factor, and the covariance uses a norm-one matrix from each local algebra.",
+    "nonvacuity": "The maximally mixed state satisfies the state hypotheses. The identity unitary and the pair of identity matrices witness nonempty extremum domains.",
+    "preparer": "site-publication-b0dba3d71aa47d82f69eb21212e92c0906f91850",
+    "reviewer": "site-review-MXksXj9nLAvT2yYtFFHFL-yAfkMv0hXSdfQ144HkbgI",
+    "source_sha256": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd",
+    "target_digest": "a575ab86206ef26491cf60d8a961a1d3a420ee2e9f9dafb2b4c3ec43d86df0a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lech Jakóbczyk"
+    ],
+    "locator": "arXiv:1607.06585v1, § I, p. 1, final paragraph of the introduction.",
+    "path": "README.md",
+    "prior_credit": "Jakóbczyk establishes the bound for Bell-diagonal states in Eq. (III.53), gives equality for pure states in Eq. (III.14), and studies additional families in § III B–D. The TrureTuring declaration cited below proves the bound for every two-qubit density matrix.",
+    "revision": "b0dba3d71aa47d82f69eb21212e92c0906f91850",
+    "sha256": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd"
+  },
+  "source_digest": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd",
+  "sources": {
+    "README.md": {
+      "sha256": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Kronecker ComplexOrder Matrix.Norms.L2Operator\n\nabbrev JakobczykQubit := Matrix (Fin 2) (Fin 2) ℂ\nabbrev JakobczykTwoQubit := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\n/-- The unread rank-one projective measurement on the first qubit in the columns of U. -/\nnoncomputable def jakobczykMeasuredState (U : JakobczykQubit)\n    (ρ : JakobczykTwoQubit) : JakobczykTwoQubit :=\n  let P (k : Fin 2) :=\n    (U * Matrix.single k k 1 * Uᴴ) ⊗ₖ (1 : JakobczykQubit)\n  ∑ k : Fin 2, P k * ρ * P k\n\n/-- The trace norm of a two-qubit operator. -/\nnoncomputable def jakobczykTraceNorm (M : JakobczykTwoQubit) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Mᴴ * M)).trace\n\n/-- The one-sided trace-norm geometric discord with the measurement on subsystem A. -/\nnoncomputable def jakobczykTraceNormDiscord (ρ : JakobczykTwoQubit) : ℝ :=\n  sInf ((fun U => jakobczykTraceNorm (ρ - jakobczykMeasuredState U ρ)) ''\n    (Matrix.unitaryGroup (Fin 2) ℂ : Set JakobczykQubit))\n\nnoncomputable def jakobczykLocalCovariance (ρ : JakobczykTwoQubit)\n    (a b : JakobczykQubit) : ℂ :=\n  Matrix.trace (ρ * (a ⊗ₖ b)) -\n    Matrix.trace (ρ * (a ⊗ₖ (1 : JakobczykQubit))) *\n      Matrix.trace (ρ * ((1 : JakobczykQubit) ⊗ₖ b))\n\n/-- Maximal mutual correlation over the two local operator-norm unit spheres. -/\nnoncomputable def jakobczykMaximalMutualCorrelation (ρ : JakobczykTwoQubit) : ℝ :=\n  sSup {r | ∃ a b : JakobczykQubit, ‖a‖ = 1 ∧ ‖b‖ = 1 ∧\n    r = ‖jakobczykLocalCovariance ρ a b‖}\n\n/-- The conjecture in the final paragraph of the introduction to arXiv:1607.06585v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : JakobczykTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →\n    jakobczykTraceNormDiscord ρ ≤ jakobczykMaximalMutualCorrelation ρ\n",
+    "state": "preparing",
+    "target_digest": "a575ab86206ef26491cf60d8a961a1d3a420ee2e9f9dafb2b4c3ec43d86df0a8"
+  },
+  "target_id": "proposition"
+}

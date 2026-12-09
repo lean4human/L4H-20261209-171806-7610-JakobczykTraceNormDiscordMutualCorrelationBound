@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weak positivity includes pure states, rank-deficient mixed states, product states and the maximally mixed state.",
+      "clause": "density-matrix-domain",
+      "conclusion": "Every admissible 4 × 4 density matrix is an input to both quantities in the conjecture.",
+      "definitions": "Fin 2 × Fin 2 indexes the product basis of C² ⊗ C². The paper uses a density matrix in the trace pairing of Eq. (II.2).",
+      "dependencies": "Mathlib supplies the product index, complex matrix trace and positive semidefinite predicate.",
+      "hypotheses": "Positive semidefiniteness and unit trace implement positivity and normalization of the state in §§ II A–B.",
+      "nonvacuity": "The 4 × 4 identity divided by four and a rank-one orthogonal projector both satisfy the two hypotheses.",
+      "quantifiers": "The universal quantifier ranges over all complex matrices indexed by the two-qubit product basis.",
+      "scope_and_credit": "Jakóbczyk poses the general two-qubit conjecture in § I. The pure states of § III A are within that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state diagonal in an A basis is fixed by that measurement. A basis permutation only reorders the sum.",
+      "clause": "first-qubit-measurement",
+      "conclusion": "The sum over Fin 2 implements Eq. (III.3), with each extended projector multiplying ρ on both sides and the outcome discarded.",
+      "definitions": "Conjugating the kth diagonal matrix unit by U gives the projection onto column k, extended by tensoring with the identity on B.",
+      "dependencies": "Mathlib supplies matrix units, conjugate transpose, Kronecker products and the finite sum.",
+      "hypotheses": "Unitarity ensures orthogonality and completeness of the two rank-one projectors on the first subsystem.",
+      "nonvacuity": "The identity unitary supplies a computational-basis measurement for every state.",
+      "quantifiers": "The columns of U range over all ordered orthonormal bases on A as U ranges over U(2).",
+      "scope_and_credit": "Equation (III.3) uses a projective measurement on A. Its specialization to a qubit uses the two rank-one projections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state fixed by one allowed measurement has zero discord. Singular MᴴM is covered by the positive square root.",
+      "clause": "trace-norm-discord",
+      "conclusion": "The disturbance norm is continuous on nonempty compact U(2), so its infimum is the minimum of Eq. (III.2).",
+      "definitions": "The trace norm is the trace of the positive square root of MᴴM. Its real part is the real-valued trace norm.",
+      "dependencies": "Mathlib provides continuous functional calculus, the real-part map, the unitary group and the real infimum.",
+      "hypotheses": "The disturbance subtracts the unread measurement from ρ. The square-root input MᴴM is always positive semidefinite.",
+      "nonvacuity": "The identity unitary supplies a disturbance value and the nonnegative norms bound the set below.",
+      "quantifiers": "The infimum ranges over all U in U(2), so it ranges over all allowed first-qubit bases.",
+      "scope_and_credit": "Jakóbczyk uses the full trace norm and first-subsystem measurement in Eqs. (III.2)–(III.3), as in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product state has zero covariance for every pair. Identity factors also give zero covariance because the state has trace one.",
+      "clause": "maximal-mutual-correlation",
+      "conclusion": "The product of the two embedded operators is a ⊗ b. The real supremum of the covariance moduli is C_M from Eq. (II.4).",
+      "definitions": "Equation (II.2) gives the trace expectations. Equation (II.4) takes the modulus of the joint expectation minus the product of the two local expectations.",
+      "dependencies": "Mathlib supplies the scoped L2 operator matrix norm, complex modulus, real supremum, traces and Kronecker products.",
+      "hypotheses": "The embeddings are a ⊗ I₂ and I₂ ⊗ b. The scoped L2 operator norms implement normalization of both local matrices.",
+      "nonvacuity": "The two identity operators witness nonempty unit spheres, whose compactness and continuous covariance modulus bound the values.",
+      "quantifiers": "The variables a and b independently range over the two local complex 2 × 2 matrix spaces with operator norm one.",
+      "scope_and_credit": "Equations (II.4) and (II.12)–(II.15) give the correlation measure and its specialization to two qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-discord states satisfy the bound by nonnegativity of C_M. The weak inequality permits equality, including pure-state examples.",
+      "clause": "universal-bound",
+      "conclusion": "The Lean inequality and the two published statements place D₁ below C_M, matching the general conjecture in § I.",
+      "definitions": "The left side is the least trace-norm disturbance on A. The right side is the supremum of the moduli of connected local covariances.",
+      "dependencies": "The frozen Mathlib target defines the quantities locally. The proof candidate cites the pinned TrureTuring theorem for the full claim.",
+      "hypotheses": "The state hypotheses are positive semidefiniteness and unit trace, as required by the density-matrix domain in the paper.",
+      "nonvacuity": "The maximally mixed state and entangled rank-one projectors are instances of positive semidefinite trace-one matrices.",
+      "quantifiers": "The target quantifies over every two-qubit density matrix, including states of any rank and states with zero discord.",
+      "scope_and_credit": "Jakóbczyk proposed the general conjecture. Equation (III.53) proves the Bell-diagonal case and the pinned TrureTuring theorem covers all two-qubit states.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8aedd9cb4951c169563b381874c69a73ded24c581eb71161e61bdc5aafe7ac05",
+  "repository": "lean4human/L4H-20261209-171806-7610-JakobczykTraceNormDiscordMutualCorrelationBound",
+  "reviewer_operation": "site-review-MXksXj9nLAvT2yYtFFHFL-yAfkMv0hXSdfQ144HkbgI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five exact README excerpts and Lean fragments cover the density-matrix domain, all unread projective measurements on the first qubit, the trace norm and its minimum, the connected local covariance supremum, and the universal weak inequality. The introduction introduces the universal conjecture and § III later compares specific families. The decoded English and Chinese statements and assumptions express all five obligations.",
+  "source_digest": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd",
+  "target_id": "proposition"
+}
