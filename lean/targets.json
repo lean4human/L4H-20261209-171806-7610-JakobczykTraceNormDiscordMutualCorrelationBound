@@ -24,6 +24,30 @@
           "value": "该不等式用算子范数为 1 的局域算子之间的最大协方差模，控制第一量子比特投影测量产生的最小迹范数扰动。它将论文对贝尔对角态的比较推广到任意双量子比特态。"
         }
       },
+      "review": {
+        "boundary_cases": "The state can have any rank. Zero discord and zero correlation are allowed, and the weak inequality includes equality.",
+        "correspondence": {
+          "conclusion": "The least trace-norm disturbance on A is at most the maximal mutual correlation obtained from local operators of norm one.",
+          "correspondence": "Unitary columns cover all bases in the manuscript, and continuity on compact U(2) identifies the formal infimum with the minimum. The trace covariance supremum implements Eq. (II.4).",
+          "definitions": "The trace expectation, unread measurement on A, trace norm and connected covariance agree with §§ II A–B and III, especially Eqs. (II.2), (II.4), (III.2) and (III.3).",
+          "hypotheses": "A density matrix is a positive semidefinite operator of trace one on the tensor product of two complex two-dimensional factors.",
+          "reviewer": "site-review-MXksXj9nLAvT2yYtFFHFL-yAfkMv0hXSdfQ144HkbgI",
+          "scope": "The conjecture concerns all two-qubit states. Equation (III.14) handles correlated pure states, § III B–D handles specific families, and Eq. (III.53) handles Bell-diagonal states.",
+          "source_statement": "The last paragraph of § I on page 1 conjectures the comparison for general two-qubit states. Equations (III.2)–(III.3) fix the discord definition."
+        },
+        "dependencies": "Mathlib supplies matrix positivity, continuous functional calculus, operator norm, unitary matrices, Kronecker products and the real extrema.",
+        "domains": "The state acts on C² ⊗ C². Measurement bases belong to the first factor, and the covariance uses a norm-one matrix from each local algebra.",
+        "evidence": {
+          "audit_sha256": "9302547d5f4ed1f8656ee2106df5e04f08ae7f9360b4e2d2ff1645be6c562e42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8aedd9cb4951c169563b381874c69a73ded24c581eb71161e61bdc5aafe7ac05"
+        },
+        "nonvacuity": "The maximally mixed state satisfies the state hypotheses. The identity unitary and the pair of identity matrices witness nonempty extremum domains.",
+        "preparer": "site-publication-b0dba3d71aa47d82f69eb21212e92c0906f91850",
+        "reviewer": "site-review-MXksXj9nLAvT2yYtFFHFL-yAfkMv0hXSdfQ144HkbgI",
+        "source_sha256": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd",
+        "target_digest": "a575ab86206ef26491cf60d8a961a1d3a420ee2e9f9dafb2b4c3ec43d86df0a8"
+      },
       "source": {
         "authors": [
           "Lech Jakóbczyk"
@@ -34,7 +58,7 @@
         "revision": "b0dba3d71aa47d82f69eb21212e92c0906f91850",
         "sha256": "e47e602b772e1fb57419e3166ae96b18d1799c5044020cabfded276a4a92c2dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a575ab86206ef26491cf60d8a961a1d3a420ee2e9f9dafb2b4c3ec43d86df0a8"
     }
   }
